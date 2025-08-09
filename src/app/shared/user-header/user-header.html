@@ -1,0 +1,20 @@
+<header class="bg-primary text-light py-3  border-bottom shadow">
+  <div class="container-fluid d-flex flex-wrap align-items-center justify-content-between">
+    
+    <a routerLink="/dashboard" class="d-flex align-items-center mb-2 mb-md-0 text-light text-decoration-none fs-4 fw-bold">
+      🛒 MyStore
+    </a>
+    <ul class="nav col-12 col-md-auto mb-2 justify-content-center mb-md-0">
+      <li><a routerLink="/dashboard" class="nav-link px-3 text-light">Home</a></li>
+      <li><a routerLink="/profile" class="nav-link px-3 text-light">Profile</a></li>
+      <li><a routerLink="/cart" class="nav-link px-3 text-light">Cart</a></li>
+      <li><a routerLink="/about" class="nav-link px-3 text-light">About</a></li>
+    </ul>
+    <div class="text-end">
+      <a class="btn btn-outline-light me-2" (click)="loginOrLogout()">{{buttonLabel}}</a>
+    
+     
+    </div>
+    
+  </div>
+</header>

@@ -1,0 +1,96 @@
+<app-user-header></app-user-header>
+<section class="h-100 gradient-custom">
+  <div class="container py-5">
+    <div class="row d-flex justify-content-center my-4">
+      <div class="col-md-8">
+        <div class="card mb-4">
+          <div class="card-header py-3 d-flex  justify-content-between">
+            <h5 class="mb-0">Cart - {{ cart.length }} item(s)</h5>
+            <button class="btn btn-primary " (click)="clearCart()">Clear cart </button>
+          </div>
+          <div class="card-body">
+            <div class="row mb-4" *ngFor="let product of cart">
+          
+              <div class="col-lg-3 col-md-12 mb-3 mb-lg-0">
+                <div class="bg-image ripple rounded">
+                  <img [src]="product.image" class="w-100" alt="{{ product.title }}" />
+                </div>
+              </div>
+              <div class="col-lg-5 col-md-6 mb-3 mb-lg-0">
+                <p><strong>{{ product.title }}</strong></p>
+                <p>{{ product.description }}</p>
+                
+                <button class="btn btn-primary btn-sm me-2 mb-2" (click)="removeItem(product.id)">
+                  <i class="fas fa-trash"></i> Remove
+                </button>
+            
+              </div>
+
+              <!-- Quantity and Price -->
+              <div class="col-lg-4 col-md-6">
+                <div class="d-flex align-items-center mb-3" style="max-width: 250px">
+                  <button class="btn btn-primary px-3 me-2" (click)="decreaseQuantity(product)">
+                    <i class="fas fa-minus"></i>
+                  </button>
+                  <div class="form-outline">
+                    <input
+                      type="number"
+                      class="form-control"
+                      [(ngModel)]="product.quantity"
+                      (change)="onQuantityInputChange(product)"
+                      [min]="1"
+                      [max]="product.quantity + product.stock"
+                    />
+                  </div>
+                  <button class="btn btn-primary px-3 ms-2" (click)="increaseQuantity(product)">
+                    <i class="fas fa-plus"></i>
+                  </button>
+                </div>
+                <p class="text-start">
+                        <strong>Actual Price:{{product.price}}</strong>
+                        <br>
+                
+                  <strong>SubTotal :Rs. {{ product.price * product.quantity }} </strong>
+                </p>
+              </div>
+            </div>
+            <!-- End Single Product -->
+          </div>
+        </div>
+
+        
+     
+      
+      </div>
+
+      <!-- Summary Sidebar -->
+      <div class="col-md-4">
+        <div class="card mb-4">
+          <div class="card-header py-3">
+            <h5 class="mb-0">Summary</h5>
+          </div>
+          <div class="card-body">
+            <ul class="list-group list-group-flush mb-3">
+             
+              <li class="list-group-item d-flex justify-content-between align-items-center">
+                Shipping
+                <span>Free</span>
+              </li>
+              <li class="list-group-item d-flex justify-content-between align-items-center">
+                <div>
+                  <strong>Total Amount</strong>
+                 
+                </div>
+                <span><strong>Rs. {{ getTotal() }} PkR</strong></span>
+              </li>
+            </ul>
+            <button class="btn btn-primary btn-lg btn-block w-100"  (click)="proceedToCheckout()" >
+              Proceed to checkout
+            </button>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+</section>

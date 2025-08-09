@@ -1,0 +1,82 @@
+<app-user-header></app-user-header>
+<section class="h-100 gradient-custom bg-light py-5">
+  <div class="container">
+    <div class="row">
+
+      <div class="col-md-8 mb-4">
+        <div class="card shadow border-0 rounded-4">
+          <div class="card-body">
+            <h4 class="mb-3 fw-semibold text-primary">Shipping Address</h4>
+
+            <ng-container *ngIf="user?.address; else noAddress">
+              <p><strong>Name:</strong> {{ user.fullName }}</p>
+              <p><strong>Email:</strong> {{ user.email }}</p>
+              <p><strong>Phone:</strong> {{ user.phone }}</p>
+              <p><strong>City:</strong> {{ user.city }}</p>
+              <p><strong>Postal Code:</strong> {{ user.postalCode }}</p>
+              <p><strong>Address:</strong> {{ user.address }}</p>
+              <a [routerLink]="['/profile']" class="text-decoration-none text-primary">Edit or change address</a>
+            </ng-container>
+
+            <ng-template #noAddress>
+              <p class="text-danger"> No address found. Please add your shipping details first.</p>
+              <a [routerLink]="['/profile']" class="btn btn-sm btn-outline-primary mt-2">Add Address</a>
+            </ng-template>
+
+          </div>
+        </div>
+      </div>
+
+      <!-- Cart Items -->
+      <div class="col-md-8 mb-4">
+        <div class="card shadow border-0 rounded-4">
+          <div class="card-header bg-white d-flex justify-content-between align-items-center">
+            <h5 class="mb-0 text-secondary"> Cart - {{ cart.length }} item(s)</h5>
+          </div>
+          <div class="card-body">
+            <div class="row mb-4" *ngFor="let product of cart">
+              <div class="col-lg-3 mb-3">
+                <img [src]="product.image" class="img-fluid rounded" alt="{{ product.title }}" />
+              </div>
+              <div class="col-lg-9">
+                <h6 class="fw-bold">{{ product.title }}</h6>
+                <p class="text-muted small">{{ product.description }}</p>
+                <p>Quantity: {{ product.quantity }}</p>
+                <p>Price: Rs. {{ product.price }}</p>
+                <p class="fw-semibold">Subtotal: Rs. {{ product.price * product.quantity }}</p>
+                <button class="btn btn-outline-danger btn-sm" (click)="removeItem(product.id)">
+                  <i class="fas fa-trash"></i> Remove
+                </button>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Order Summary Sidebar -->
+      <div class="col-md-4">
+        <div class="card shadow border-0 rounded-4">
+          <div class="card-header bg-white">
+            <h5 class="mb-0 text-secondary">Summary</h5>
+          </div>
+          <div class="card-body">
+            <ul class="list-group mb-3">
+              <li class="list-group-item d-flex justify-content-between">
+                <span>Shipping</span>
+                <span class="text-success">Free</span>
+              </li>
+              <li class="list-group-item d-flex justify-content-between">
+                <strong>Total</strong>
+                <strong>Rs. {{ getTotal() }}</strong>
+              </li>
+            </ul>
+            <button class="btn btn-primary w-100" [disabled]="!user?.address" (click)="placeOrder()">
+            Place Order
+            </button>
+          </div>
+        </div>
+      </div>
+
+    </div>
+  </div>
+</section>

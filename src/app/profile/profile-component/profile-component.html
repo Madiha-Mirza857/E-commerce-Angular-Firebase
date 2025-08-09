@@ -1,0 +1,99 @@
+<div class="container mt-5">
+  <div class="row g-4">
+
+    <!-- Address Form Card -->
+    <div class="col-12">
+      <div class="card shadow-sm rounded-4 border-0">
+        <div class="card-body px-4 py-4">
+
+          <h4 class="text-center mb-4 text-primary fw-bold">Add / Edit Address</h4>
+
+          <form [formGroup]="addressform" (ngSubmit)="onSubmit()">
+            <div class="row g-3">
+              <div class="col-12 col-md-6">
+                <label for="fullName" class="form-label">Full Name</label>
+                <input type="text" id="fullName" class="form-control" formControlName="fullName" />
+                <small class="text-danger" *ngIf="addressform.get('fullName')?.invalid && (addressform.get('fullName')?.touched || addressform.get('fullName')?.dirty)">
+                  Full name is required.
+                </small>
+              </div>
+
+              <div class="col-12 col-md-6">
+                <label for="phone" class="form-label">Phone</label>
+                <input type="text" id="phone" class="form-control" formControlName="phone" />
+                <small class="text-danger" *ngIf="addressform.get('phone')?.invalid && (addressform.get('phone')?.touched || addressform.get('phone')?.dirty)">
+                  Phone number is required.
+                </small>
+              </div>
+
+              <div class="col-12 col-md-6">
+                <label for="city" class="form-label">City</label>
+                <input type="text" id="city" class="form-control" formControlName="city" />
+                <small class="text-danger" *ngIf="addressform.get('city')?.invalid && (addressform.get('city')?.touched || addressform.get('city')?.dirty)">
+                  City is required.
+                </small>
+              </div>
+
+              <div class="col-12 col-md-6">
+                <label for="postalCode" class="form-label">Postal Code</label>
+                <input type="text" id="postalCode" class="form-control" formControlName="postalCode" />
+                <small class="text-danger" *ngIf="addressform.get('postalCode')?.invalid && (addressform.get('postalCode')?.touched || addressform.get('postalCode')?.dirty) && addressform.get('postalCode')?.errors?.['minength']">
+                  Postal code is required (min 6 digits).
+                </small>
+              </div>
+
+              <div class="col-12 col-md-6">
+                <label for="address" class="form-label">Address</label>
+                <input type="text" id="address" class="form-control" formControlName="address" />
+                <small class="text-danger" *ngIf="addressform.get('address')?.invalid && (addressform.get('address')?.touched || addressform.get('address')?.dirty)">
+                  Address is required.
+                </small>
+              </div>
+
+              <div class="col-12 col-md-6">
+                <label for="email" class="form-label">Email</label>
+                <input type="email" id="email" class="form-control" formControlName="email" />
+                <small class="text-danger" *ngIf="addressform.get('email')?.invalid && (addressform.get('email')?.touched || addressform.get('email')?.dirty)">
+                  Valid email is required.
+                </small>
+              </div>
+            </div>
+
+            <div class="text-end mt-4">
+              <button type="submit" class="btn btn-primary px-4 rounded-pill" [disabled]="addressform.invalid">
+                {{ isEdit ? 'Update Address' : 'Add Address' }}
+              </button>
+            </div>
+          </form>
+        </div>
+      </div>
+    </div>
+
+
+    <div class="col-12">
+      <div class="card shadow-sm rounded-4 border-0">
+        <div class="card-body px-4 py-4">
+          <h4 class="mb-3 text-success fw-bold">Saved Shipping Address</h4>
+
+          <ng-container *ngIf="user?.address; else noAddress">
+            <p><strong>Name:</strong> {{ user.fullName }}</p>
+            <p><strong>Email:</strong> {{ user.email }}</p>
+            <p><strong>Phone:</strong> {{ user.phone }}</p>
+            <p><strong>City:</strong> {{ user.city }}</p>
+            <p><strong>Postal Code:</strong> {{ user.postalCode }}</p>
+            <p><strong>Address:</strong> {{ user.address }}</p>
+
+            <button class="btn btn-outline-primary rounded-pill mt-2" (click)="edit()">
+              <i class="fas fa-edit me-1"></i> Edit Address
+            </button>
+          </ng-container>
+
+          <ng-template #noAddress>
+            <p class="text-danger"> No address found. Please add your shipping details above.</p>
+          </ng-template>
+        </div>
+      </div>
+    </div>
+
+  </div>
+</div>

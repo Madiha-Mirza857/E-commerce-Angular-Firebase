@@ -1,0 +1,55 @@
+
+<app-user-header></app-user-header>
+<nav aria-label="breadcrumb" class="mt-3 mx-5">
+  <ol class="breadcrumb">
+    <li class="breadcrumb-item"><a routerLink="/dashboard">Home</a></li>
+    <li class="breadcrumb-item active" aria-current="page">{{ showProducts.title }}</li>
+  </ol>
+</nav>
+
+<div class="container mt-3">
+  <div class="row shadow rounded overflow-hidden bg-white product-detail-container">
+    <div class="col-md-5 p-0">
+      <img [src]="showProducts.image"
+           class="img-fluid h-100 w-100 object-fit-cover border-end"
+           alt="Product Image" style="max-height: 450px;" />
+    </div>
+    <div class="col-md-7 p-4 d-flex flex-column justify-content-between">
+      <div>
+        <h2 class="fw-bold text-primary mb-2">{{ showProducts.title }}</h2>
+        <p class="text-muted mb-2 fs-6">{{ showProducts.description }}</p>
+        <h4 class="text-danger mb-3">Price: Rs. {{ showProducts.price }}</h4>
+        <h5 class="text-dark mb-3">Available Quantity: {{ showProducts.quantity }}</h5>
+
+        <label for="qtyInput" class="form-label">Select Quantity</label>
+        <input
+          id="qtyInput"
+          type="number"
+          class="form-control w-50"
+          [(ngModel)]="selectedQuantity"
+          [min]="1"
+          [max]="showProducts.quantity"
+        
+        />
+
+        <div class="mt-2">
+          <span *ngIf="selectedQuantity > showProducts.quantity" class="text-danger">Please select quantity within available stock</span>
+          <span *ngIf="showProducts.quantity === 0" class="text-danger">This product is out of stock</span>
+        </div>
+
+        <p class="text-secondary mt-3">This is a high-quality product designed to meet your expectations with style and performance.</p>
+      </div>
+
+      <div class="d-flex gap-3 mt-4">
+        <button
+          class="btn btn-success btn-lg shadow-sm"
+          routerLink="/checkout"
+          [disabled]="selectedQuantity > showProducts.quantity || showProducts.quantity === 0"
+             (click)="addForCheckOut()" >
+          Buy Now
+        </button>
+        <button class="btn btn-outline-primary btn-lg shadow-sm" (click)="addToCart()">Add to Cart</button>
+      </div>
+    </div>
+  </div>
+</div>

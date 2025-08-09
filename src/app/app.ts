@@ -1,5 +1,8 @@
 import { Component } from '@angular/core';
 import { RouterOutlet } from '@angular/router';
+import { RegistrationComponent } from "./registration-component/registration-component";
+
+
 
 @Component({
   selector: 'app-root',
@@ -9,4 +12,5 @@ import { RouterOutlet } from '@angular/router';
 })
 export class App {
   protected title = 'ecommerce';
+
 }

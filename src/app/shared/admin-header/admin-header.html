@@ -1,0 +1,48 @@
+<nav class="navbar navbar-expand-lg bg-primary navbar-dark shadow">
+  <div class="container-fluid">
+    <a class="navbar-brand text-light fw-bold" href="/admin-dashboard">My Store</a>
+    
+    <button class="navbar-toggler" type="button" data-bs-toggle="collapse"
+      data-bs-target="#navbarSupportedContent" aria-controls="navbarSupportedContent" aria-expanded="false"
+      aria-label="Toggle navigation">
+      <span class="navbar-toggler-icon"></span>
+    </button>
+    
+    <div class="collapse navbar-collapse" id="navbarSupportedContent">
+      <ul class="navbar-nav me-auto mb-2 mb-lg-0">
+
+        <li class="nav-item">
+          <a class="nav-link text-light" routerLink="/admin-dashboard">Home</a>
+        </li>
+
+    
+        <li class="nav-item dropdown">
+          <a class="nav-link dropdown-toggle text-light" href="#" id="categoryDropdown" role="button"
+            data-bs-toggle="dropdown" aria-expanded="false">
+            Category
+          </a>
+          <ul class="dropdown-menu dropdown-menu-primary" aria-labelledby="categoryDropdown">
+            <li><a class="dropdown-item" routerLink="/category">Add Category</a></li>
+            <li><a class="dropdown-item" routerLink="/getCategoryList">Category List</a></li>
+          </ul>
+        </li>
+
+        <li class="nav-item dropdown">
+          <a class="nav-link dropdown-toggle text-light" href="#" id="productDropdown" role="button"
+            data-bs-toggle="dropdown" aria-expanded="false">
+            Product
+          </a>
+          <ul class="dropdown-menu dropdown-menu-primary" aria-labelledby="productDropdown">
+            <li><a class="dropdown-item" routerLink="/productForm">Product Form</a></li>
+            <li><a class="dropdown-item" routerLink="/getProductList">Products List</a></li>
+          </ul>
+        </li>
+
+        <li class="nav-item">
+          <a class="nav-link text-light" routerLink="/orderList">Orders List</a>
+        </li>
+
+      </ul>
+    </div>
+  </div>
+</nav>

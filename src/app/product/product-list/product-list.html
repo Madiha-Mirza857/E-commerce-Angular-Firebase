@@ -1,0 +1,57 @@
+<app-admin-header></app-admin-header>
+<h1 class="text-center my-4 fw-bold text-primary">Products Listing</h1>
+<div class="container">
+  <div class="row g-4 justify-content-center">
+    <div class="col-sm-6 col-md-4 col-lg-3" *ngFor="let product of products; let i = index">
+      <div class="card h-100 shadow-sm rounded-4 border-0">
+        <img [src]="product.image" class="card-img-top rounded-top-4  "    height="250"  alt="Product image" >
+
+        <div class="card-body d-flex flex-column">
+          <h5 class="card-title fw-semibold text-dark">{{ product.title }}</h5>
+          <p class="card-text text-secondary">{{ product.description }}</p>
+
+          <div class="mt-auto">
+            <p class="mb-2">
+                  <span class="badge bg-primary me-2">{{ product.category}}</span>
+              <span class="badge bg-primary me-2">Price: {{ product.price }}</span>
+              <span class="badge bg-warning text-dark">Qty: {{ product.quantity }}</span>
+            </p>
+
+            <div class="d-flex gap-2">
+               <button type="button" class="btn btn-outline-success w-50" [routerLink]="['/productForm', product.id]">Edit</button>
+
+               <button type="button" class="btn btn-outline-danger w-50" (click)="DeleteData(product.id)">Delete</button>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</div> 
+
+<!-- <div class="container mt-5">
+  <div class="row g-4 justify-content-center">
+   <div class="col-sm-6 col-md-4 col-lg-3" *ngFor="let product of products; let i = index">
+
+      <div class="card product-card border-0 shadow-sm h-100" [routerLink]="['/productDetails', product.id]">
+        <img [src]="product.image" class="card-img-top" height="250" style="object-fit: cover;" alt="Product image">
+
+        <div class="card-body d-flex flex-column">
+          <h5 class="card-title fw-semibold text-dark mb-2">{{ product.title }}</h5>
+            <p class="mb-2">
+                  <span class="badge bg-primary me-2">{{ product.category}}</span>
+              <span class="badge bg-primary me-2">Price: {{ product.price }}</span>
+              <span class="badge bg-warning text-dark">Qty: {{ product.quantity }}</span>
+            </p>
+            <div class="d-flex gap-2">
+               <button type="button" class="btn btn-outline-success w-50" [routerLink]="['/productForm', product.id]">Edit</button>
+
+               <button type="button" class="btn btn-outline-danger w-50" (click)="DeleteData(product.id)">Delete</button>
+            </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</div> -->
+
+
